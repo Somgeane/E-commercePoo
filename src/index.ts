@@ -88,7 +88,7 @@ const product2: Product = {
   category: category1,
 };
 
-const user = new User(1, "João", "joao@email.com", UserRole.CUSTOMER);
+const user = new User(1, "Somgeane", "somgeane@email.com", UserRole.CUSTOMER);
 
 const cart = new Cart();
 

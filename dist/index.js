@@ -1,7 +1,4 @@
 "use strict";
-// 📂 Etapa 1: Models Base
-// 👤 Etapa 2: Usuário com Role tipada
-// Enum para garantir integridade
 var UserRole;
 (function (UserRole) {
     UserRole["ADMIN"] = "ADMIN";
@@ -19,7 +16,6 @@ class Cart {
     constructor() {
         this.items = [];
     }
-    // 🔥 addItem com .some()
     addItem(product, quantity) {
         const productExists = this.items.some((item) => item.product.id === product.id);
         if (productExists) {
@@ -30,20 +26,16 @@ class Cart {
             this.items.push({ product, quantity });
         }
     }
-    // 🔥 getTotalItems com .reduce()
     getTotalItems() {
         return this.items.reduce((total, item) => total + item.quantity, 0);
     }
-    // 🔥 getFinalPrice com .reduce()
     getFinalPrice() {
         return this.items.reduce((total, item) => total + item.product.price * item.quantity, 0);
     }
-    // Método extra pra visualizar
     getItems() {
         return this.items;
     }
 }
-// 🚀 Exemplo de uso
 const category1 = { id: 1, name: "Roupas" };
 const product1 = {
     id: 1,
@@ -57,11 +49,11 @@ const product2 = {
     price: 120,
     category: category1,
 };
-const user = new User(1, "João", "joao@email.com", UserRole.CUSTOMER);
+const user = new User(1, "Somgeane", "somgeane@email.com", UserRole.CUSTOMER);
 const cart = new Cart();
 cart.addItem(product1, 2);
 cart.addItem(product2, 1);
-cart.addItem(product1, 3); // soma, não duplica
+cart.addItem(product1, 3);
 console.log("Itens:", cart.getItems());
 console.log("Total de unidades:", cart.getTotalItems());
 console.log("Preço final:", cart.getFinalPrice());
